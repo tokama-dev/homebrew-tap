@@ -22,7 +22,14 @@ cask "tokama" do
 
   app "Tokama.app"
 
-  uninstall quit: "dev.tokama.app"
+  # The engine is a background service that outlives the app; --stop ends it with the app's own token-checked
+  # request and exits 0 when none runs. Homebrew runs quit before script whatever the order here.
+  uninstall quit:   "dev.tokama.app",
+            script: {
+              executable:   "#{appdir}/Tokama.app/Contents/Resources/engine/tokama-engine",
+              args:         ["#{appdir}/Tokama.app/Contents/Resources/engine/dist/main.js", "--stop"],
+              must_succeed: false,
+            }
 
   zap trash: [
     "~/.tokama",
