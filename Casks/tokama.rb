@@ -2,8 +2,8 @@ cask "tokama" do
   arch arm: "arm64"
 
   version "0.1.0"
-  # Placeholder, not a real checksum: the release step sets it to the sha256 of the published .dmg
-  # (the Tokama-<version>-arm64.dmg line of the release's SHA256SUMS.txt). Do not use :no_check.
+  # Placeholder, not a real checksum: copy version and sha256 from the release job summary
+  # (the sha256 is the Tokama-<version>-arm64.dmg line of the release's SHA256SUMS.txt). Do not use :no_check.
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
   url "https://updates.tokama.dev/mac/Tokama-#{version}-#{arch}.dmg"
@@ -21,6 +21,8 @@ cask "tokama" do
   depends_on macos: :ventura
 
   app "Tokama.app"
+
+  uninstall quit: "dev.tokama.app"
 
   zap trash: [
     "~/.tokama",
